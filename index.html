@@ -152,7 +152,7 @@ function render(){
       var right = shown && it.answer === k;
       var wrongb = shown && on && it.answer !== k;
       html += '<button class="bub' + (lab.length > 1 ? ' wide' : '') + (on ? ' on' : '') + (right ? ' right' : '') + (wrongb ? ' wrong' : '') +
-        '" data-pick="' + i + ':' + k + '" aria-pressed="' + on + '"' + (st.done ? ' disabled' : '') + '>' + lab + '</button>';
+        '" data-pick="' + i + ':' + k + '" aria-pressed="' + on + '"' + ((st.done || pick !== null) ? ' disabled' : '') + '>' + lab + '</button>';
     });
     html += '</div></li>';
   });
@@ -161,7 +161,7 @@ function render(){
   if (!st.done){
     html += '<div class="submit"><button class="btn" data-submit>صحّح الامتحان</button>' +
       '<span class="progress">جاوبت ' + ar(answered) + ' من ' + ar(exam.items.length) + ' · صح ' + ar(score) + ' · غلط ' + ar(answered - score) + '</span>' +
-      (answered ? '<button class="btn ghost" data-reset>امسح الإجابات</button>' : '') + '</div>';
+      '</div>';
   }
   document.getElementById('sheet').innerHTML = html;
   if (!visitSent){ visitSent = true; hit('visits'); }
@@ -181,7 +181,8 @@ document.addEventListener('click', function(ev){
   if (t.getAttribute('data-pick') && !st.done){
     var parts = t.getAttribute('data-pick').split(':');
     var i = +parts[0], k = +parts[1];
-    st.picks[i] = (st.picks[i] === k) ? null : k;
+    if (st.picks[i] !== null) return;
+    st.picks[i] = k;
     render(); return;
   }
   if (t.hasAttribute('data-submit') && !st.done){
