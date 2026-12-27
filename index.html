@@ -39,6 +39,7 @@ ol.rows{list-style:none;margin:0;padding:0}
 .bub.wrong.on{background:var(--red);border-color:var(--red)}
 .row.bad .num{border-color:var(--red);color:var(--red)}
 .fix{margin:10px 0 0;font-size:14px;background:var(--bg2);border-radius:6px;padding:8px 10px}
+.ok{margin:8px 0 0;font-size:14px;color:var(--green);font-weight:600}
 .submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0 4px}
 .btn{font:inherit;font-size:15px;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
 .btn.sec{background:#fff;color:var(--ink)}
@@ -116,7 +117,7 @@ function render(){
   }
 
   var html = '<div class="sheet-head"><h2>' + exam.title + '</h2><p>' + exam.note + ' · ' + ar(exam.items.length) + ' سؤالًا · ' +
-    (labels.length > 2 ? 'علّم دائرة واحدة لكل سؤال، وبعدين اضغط صحّح.' : 'علّم صح أو خطأ لكل عبارة، وبعدين اضغط صحّح.') + '</p></div>';
+    (labels.length > 2 ? 'علّم دائرة، وهيظهرلك على طول صح ولا غلط.' : 'علّم صح أو خطأ، وهيظهرلك على طول صح ولا غلط.') + '</p></div>';
 
   if (st.done){
     html += '<div class="score"><div><b>' + ar(score) + '</b> <span class="of">من ' + ar(exam.items.length) + '</span></div>' +
@@ -128,25 +129,28 @@ function render(){
   html += '<ol class="rows">';
   exam.items.forEach(function(it,i){
     var pick = st.picks[i];
-    var bad = st.done && pick !== it.answer;
+    var shown = st.done || pick !== null;
+    var bad = shown && pick !== it.answer;
     html += '<li class="row' + (bad ? ' bad' : '') + '"><div class="num">' + ar(i+1) + '</div><div class="content">';
     html += '<p class="q">' + it.q + '</p>';
     if (labels.length > 2){
       html += '<div class="opts">';
       it.options.forEach(function(o,k){
-        html += '<span' + (st.done && k === it.answer ? ' class="ans"' : '') + '><b>' + labels[k] + ')</b> ' + o + '</span>';
+        html += '<span' + ((st.done || pick !== null) && k === it.answer ? ' class="ans"' : '') + '><b>' + labels[k] + ')</b> ' + o + '</span>';
       });
       html += '</div>';
     }
     if (bad){
       html += '<p class="fix">الصح: <b>' + labels[it.answer] + '</b> — ' +
         (pick === null ? 'سؤال من غير إجابة.' : 'إجابتك: ' + labels[pick] + '.') + '</p>';
+    } else if (shown && pick !== null){
+      html += '<p class="ok">صح</p>';
     }
     html += '</div><div class="bubbles">';
     labels.forEach(function(lab,k){
       var on = pick === k;
-      var right = st.done && it.answer === k;
-      var wrongb = st.done && on && it.answer !== k;
+      var right = shown && it.answer === k;
+      var wrongb = shown && on && it.answer !== k;
       html += '<button class="bub' + (lab.length > 1 ? ' wide' : '') + (on ? ' on' : '') + (right ? ' right' : '') + (wrongb ? ' wrong' : '') +
         '" data-pick="' + i + ':' + k + '" aria-pressed="' + on + '"' + (st.done ? ' disabled' : '') + '>' + lab + '</button>';
     });
@@ -156,7 +160,7 @@ function render(){
 
   if (!st.done){
     html += '<div class="submit"><button class="btn" data-submit>صحّح الامتحان</button>' +
-      '<span class="progress">جاوبت ' + ar(answered) + ' من ' + ar(exam.items.length) + '</span>' +
+      '<span class="progress">جاوبت ' + ar(answered) + ' من ' + ar(exam.items.length) + ' · صح ' + ar(score) + ' · غلط ' + ar(answered - score) + '</span>' +
       (answered ? '<button class="btn ghost" data-reset>امسح الإجابات</button>' : '') + '</div>';
   }
   document.getElementById('sheet').innerHTML = html;
