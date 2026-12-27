@@ -39,6 +39,24 @@ ol.rows{list-style:none;margin:0;padding:0}
 .bub.wrong.on{background:var(--red);border-color:var(--red)}
 .row.bad .num{border-color:var(--red);color:var(--red)}
 .fix{margin:10px 0 0;font-size:14px;background:var(--bg2);border-radius:6px;padding:8px 10px}
+.ok{margin:8px 0 0;font-size:14px;color:var(--green);font-weight:600}
+.essay{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.essay .q{margin:0 0 10px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:15px;line-height:1.7;padding:10px 12px;border:1px solid var(--hair);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+textarea:disabled{background:var(--bg2);color:var(--ink)}
+.essay-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.mark{display:flex;align-items:baseline;gap:6px;background:var(--bg2);border:1px solid var(--hair);border-radius:10px;padding:10px 14px;margin-top:12px}
+.mark b{font-size:24px;line-height:1}
+.mark span{font-size:13px;color:var(--ink2)}
+.fb{margin:10px 0 0;font-size:14px;line-height:1.8}
+.fb .hit{color:var(--green)}
+.fb .miss{color:var(--red)}
+.fb p{margin:4px 0}
+details.model{margin-top:10px;font-size:14px;color:var(--ink2)}
+details.model summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.model p{margin:8px 0 0;line-height:1.9;color:var(--ink)}
+.essay-total{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--bg2);font-size:15px}
+.essay-total b{font-size:22px}
 .submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0 4px}
 .btn{font:inherit;font-size:15px;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
 .btn.sec{background:#fff;color:var(--ink)}
@@ -80,7 +98,7 @@ th,td{padding:9px 4px;font-size:14px}
 <div class="foot"><span class="credit">M̸A̸H̸M̸O̸U̸D̸ ̸A̸B̸U̸ ̸A̸L̸-̸3̸Z̸Z̸</span></div>
 </main></div>
 <script>
-var EXAMS = [{"n": 1, "title": "الامتحان الأول", "size": 20}, {"n": 2, "title": "الامتحان الثاني", "size": 20}, {"n": 3, "title": "الامتحان الثالث", "size": 19}, {"n": 4, "title": "الامتحان الرابع", "size": 20}, {"n": 5, "title": "الامتحان الخامس", "size": 43}, {"n": 6, "title": "الامتحان السادس", "size": 22}];
+var EXAMS = [{"n": 1, "title": "الامتحان الأول", "size": 20}, {"n": 2, "title": "الامتحان الثاني", "size": 20}, {"n": 3, "title": "الامتحان الثالث", "size": 19}, {"n": 4, "title": "الامتحان الرابع", "size": 20}, {"n": 5, "title": "الامتحان الخامس", "size": 43}, {"n": 6, "title": "الامتحان السادس", "size": 22}, {"n": 7, "title": "الامتحان السابع", "size": 15}];
 var NS = 'mkt-review-xt8b58bcziml-v2';
 var API = 'https://abacus.jasoncameron.dev';
 function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
