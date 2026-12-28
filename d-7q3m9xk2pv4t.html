@@ -98,39 +98,36 @@ th,td{padding:9px 4px;font-size:14px}
 <div class="foot"><span class="credit">M̸A̸H̸M̸O̸U̸D̸ ̸A̸B̸U̸ ̸A̸L̸-̸3̸Z̸Z̸</span></div>
 </main></div>
 <script>
-var EXAMS = [{"n": 1, "title": "الامتحان الأول", "size": 20}, {"n": 2, "title": "الامتحان الثاني", "size": 20}, {"n": 3, "title": "الامتحان الثالث", "size": 19}, {"n": 4, "title": "الامتحان الرابع", "size": 20}, {"n": 5, "title": "الامتحان الخامس", "size": 43}, {"n": 6, "title": "الامتحان السادس", "size": 22}, {"n": 7, "title": "الامتحان السابع", "size": 15}];
+var GROUPS = [{"name": "التسويق", "exams": [{"id": "e1", "title": "الامتحان الأول", "size": 20}, {"id": "e2", "title": "الامتحان الثاني", "size": 20}, {"id": "e3", "title": "الامتحان الثالث", "size": 19}, {"id": "e4", "title": "الامتحان الرابع", "size": 20}, {"id": "e5", "title": "الامتحان الخامس", "size": 43}, {"id": "e6", "title": "الامتحان السادس", "size": 22}]}, {"name": "القانون التجاري", "exams": [{"id": "law1", "title": "الامتحان الأول", "size": 15}, {"id": "law2", "title": "الامتحان الثاني", "size": 15}]}, {"name": "محاسبة التكاليف", "exams": [{"id": "cost1", "title": "الامتحان الأول", "size": 23}, {"id": "cost2", "title": "الامتحان الثاني", "size": 22}, {"id": "cost3", "title": "الامتحان الثالث", "size": 18}, {"id": "cost4", "title": "الامتحان الرابع", "size": 18}, {"id": "cost5", "title": "الامتحان الخامس", "size": 19}]}, {"name": "الاقتصاد الجزئي", "exams": [{"id": "econ1", "title": "الامتحان الأول", "size": 24}, {"id": "econ2", "title": "الامتحان الثاني", "size": 24}, {"id": "econ3", "title": "الامتحان الثالث", "size": 17}, {"id": "econ4", "title": "الامتحان الرابع", "size": 15}, {"id": "econ5", "title": "الامتحان الخامس", "size": 14}, {"id": "econ6", "title": "الامتحان السادس", "size": 14}, {"id": "econ7", "title": "الامتحان السابع", "size": 9}, {"id": "econ8", "title": "الامتحان الثامن", "size": 12}, {"id": "econ9", "title": "الامتحان التاسع", "size": 18}]}, {"name": "اللوجستيات وسلاسل الإمداد", "exams": [{"id": "log1", "title": "الامتحان الأول", "size": 18}, {"id": "log2", "title": "الامتحان الثاني", "size": 22}, {"id": "log3", "title": "الامتحان الثالث", "size": 21}, {"id": "log4", "title": "الامتحان الرابع", "size": 19}, {"id": "log5", "title": "الامتحان الخامس", "size": 25}, {"id": "log6", "title": "الامتحان السادس", "size": 18}, {"id": "log7", "title": "الامتحان السابع", "size": 17}, {"id": "log8", "title": "الامتحان الثامن", "size": 15}, {"id": "log9", "title": "الامتحان التاسع", "size": 14}, {"id": "log10", "title": "الامتحان العاشر", "size": 16}]}];
 var NS = 'mkt-review-xt8b58bcziml-v2';
 var API = 'https://abacus.jasoncameron.dev';
 function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
-function get(key){ return fetch(API + '/get/' + NS + '/' + key, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {value:0}; }).then(function(j){ return j.value || 0; }).catch(function(){ return null; }); }
+function get(key){ return fetch(API+'/get/'+NS+'/'+key,{cache:'no-store'}).then(function(r){ return r.ok?r.json():{value:0}; }).then(function(j){ return j.value||0; }).catch(function(){ return null; }); }
 function load(){
   var box = document.getElementById('out');
   box.innerHTML = '<p class="dash-note">بيتم تحميل الأرقام…</p>';
   get('visits').then(function(visits){
-    var rows = [];
-    var total = 0;
-    var chain = Promise.resolve();
-    EXAMS.forEach(function(e){
-      chain = chain.then(function(){
-        return Promise.all([get('e' + e.n + '-attempts'), get('e' + e.n + '-sum')]).then(function(v){
-          var n = v[0] || 0, s = v[1] || 0;
-          total += n;
-          rows.push({ title: e.title, n: n, avg: n ? s / n : null, size: e.size });
+    var rows = [], total = 0, chain = Promise.resolve();
+    GROUPS.forEach(function(g){
+      g.exams.forEach(function(e){
+        chain = chain.then(function(){
+          return Promise.all([get(e.id+'-attempts'), get(e.id+'-sum')]).then(function(v){
+            var n=v[0]||0, s=v[1]||0; total += n;
+            rows.push({group:g.name, title:e.title, n:n, avg:n?s/n:null, size:e.size});
+          });
         });
       });
     });
     chain.then(function(){
-      if (visits === null){
-        box.innerHTML = '<p class="dash-note">تعذّر قراءة الأرقام الآن. جرّب تحديث الصفحة.</p>';
-        return;
-      }
-      var html = '<div class="stats"><div class="stat"><span>زيارات الموقع</span><b>' + ar(visits) + '</b></div>' +
-        '<div class="stat"><span>امتحانات اتصحّحت</span><b>' + ar(total) + '</b></div>' +
-        '<div class="stat"><span>نسبة اللي صحّحوا</span><b>' + (visits ? ar(Math.round(total / visits * 100)) + '٪' : '—') + '</b></div></div>';
-      html += '<table><thead><tr><th>الامتحان</th><th>محاولات</th><th>متوسط الدرجة</th></tr></thead><tbody>';
+      if (visits === null){ box.innerHTML = '<p class="dash-note">تعذّر قراءة الأرقام الآن. جرّب تحديث الصفحة.</p>'; return; }
+      var html = '<div class="stats"><div class="stat"><span>زيارات الموقع</span><b>'+ar(visits)+'</b></div>'+
+        '<div class="stat"><span>امتحانات اتصحّحت</span><b>'+ar(total)+'</b></div>'+
+        '<div class="stat"><span>نسبة اللي صحّحوا</span><b>'+(visits?ar(Math.round(total/visits*100))+'٪':'—')+'</b></div></div>';
+      html += '<table><thead><tr><th>المادة / الامتحان</th><th>محاولات</th><th>متوسط الدرجة</th></tr></thead><tbody>';
+      var last='';
       rows.forEach(function(r){
-        html += '<tr><td>' + r.title + '</td><td>' + ar(r.n) + '</td><td>' +
-          (r.avg === null ? '—' : ar(r.avg.toFixed(1)) + ' من ' + ar(r.size)) + '</td></tr>';
+        if (r.group !== last){ last = r.group; html += '<tr><td colspan="3" style="font-weight:600;padding-top:16px;border-bottom:2px solid #1b1a17">'+r.group+'</td></tr>'; }
+        html += '<tr><td style="padding-right:14px">'+r.title+'</td><td>'+ar(r.n)+'</td><td>'+(r.avg===null?'—':ar(r.avg.toFixed(1))+' من '+ar(r.size))+'</td></tr>';
       });
       html += '</tbody></table><p class="dash-note">متوسط الدرجة محسوب من الدرجات اللي اتسلمت فعلًا.</p>';
       html += '<div style="padding-top:16px"><button class="btn sec" onclick="load()">تحديث</button></div>';
