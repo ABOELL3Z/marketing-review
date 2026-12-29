@@ -95,6 +95,10 @@ th,td{padding:9px 4px;font-size:14px}
 .exams{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 18px;border-bottom:1px solid var(--hair);margin-bottom:6px}
 .exams .tab{min-height:38px;font-size:14px}
 .part-h{font-size:17px;font-weight:600;margin:22px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.rev{margin:10px 0 0}
+ul.ans-lines{margin:12px 0 0;padding:0 20px 0 0;font-size:15.5px;line-height:1.95}
+ul.ans-lines li{margin:0 0 7px}
+.modebar{padding:14px 0 0}
 .case{background:var(--bg2);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.85;margin:0 0 6px}
 @media(max-width:720px){.subs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub{min-height:46px;padding:0 8px;font-size:14px}
 .exams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exams .tab{min-height:42px;font-size:13.5px;padding:0 6px}}
@@ -104,7 +108,7 @@ th,td{padding:9px 4px;font-size:14px}
 <div class="wrap"><main class="card">
 <h1>مراجعة المواد</h1>
 <p class="fact">خمس مواد، وكل مادة امتحاناتها مرقّمة من بنك الأسئلة</p>
-<p class="intro">اختار المادة من فوق، وبعدين الامتحان. علّم الدائرة وهيظهرلك على طول صح ولا غلط، والإجابة بتقفل على أول اختيار. الأسئلة المقالية بتكتب إجابتك فيها وبتتصحّح من ١٠.</p>
+<p class="intro">اختار المادة من فوق، وبعدين الامتحان. علّم الدائرة وهيظهرلك على طول صح ولا غلط، والإجابة بتقفل على أول اختيار. الأسئلة المقالية فيها زرار «أعرض الإجابة» تشوف النقط الأساسية، ولو عايز تكتب إجابتك وتتصحّح بدّل لوضع التدريب.</p>
 <div class="subs" id="subs"></div>
 <div class="exams" id="exams"></div>
 <div id="sheet"></div>
@@ -210,8 +214,30 @@ function gradeEssay(item, text){
   return { mark:mark, hits:hits, miss:miss, words:words };
 }
 function renderEssay(exam, st){
-  var items = flat(exam), total = 0, graded = 0;
-  var html = '<div class="sheet-head"><h2>'+exam.title+'</h2><p>'+exam.note+' · '+ar(items.length)+' سؤالًا · المجموع '+ar(items.length*10)+' درجة · اكتب إجابتك وبعدين اضغط صحّح إجابتي.</p></div>';
+  var items = flat(exam);
+  var mode = st.mode || 'review';
+  var html = '<div class="sheet-head"><h2>'+exam.title+'</h2><p>'+exam.note+' · '+ar(items.length)+' سؤالًا'+
+    (mode==='review' ? ' · اضغط «أعرض الإجابة» تشوف النقط الأساسية.' : ' · المجموع '+ar(items.length*10)+' درجة · اكتب إجابتك وبعدين اضغط صحّح إجابتي.')+'</p></div>';
+  html += '<div class="modebar"><button class="btn ghost" data-mode="'+(mode==='review'?'practice':'review')+'">'+
+    (mode==='review' ? 'عايز تكتب إجابتك وتتصحّح؟' : 'رجّعني لوضع المراجعة')+'</button></div>';
+  if (mode !== 'practice'){
+    items.forEach(function(it, i){
+      var open = st.open && st.open[i];
+      html += '<div class="essay"><div class="num">'+ar(i+1)+'</div><div>';
+      html += '<p class="q">'+it.q+'</p>';
+      html += '<button class="btn sec rev" data-reveal="'+i+'">'+(open?'أخفي الإجابة':'أعرض الإجابة')+'</button>';
+      if (open){
+        var lines = it.lines && it.lines.length ? it.lines : [it.model];
+        html += '<ul class="ans-lines">';
+        lines.forEach(function(l){ html += '<li>'+l+'</li>'; });
+        html += '</ul>';
+      }
+      html += '</div></div>';
+    });
+    document.getElementById('sheet').innerHTML = html;
+    return;
+  }
+  var total = 0, graded = 0;
   items.forEach(function(it, i){
     var rec = st.essays[i];
     if (rec){ graded++; total += rec.mark; }
@@ -260,6 +286,16 @@ document.addEventListener('click', function(ev){
     hit(exam.id+'-attempts');
     (function step(){ if (score<=0) return; score--; hit(exam.id+'-sum'); setTimeout(step,150); })();
     return;
+  }
+  if (t.getAttribute('data-reveal') && exam.type==='essay'){
+    var ri = +t.getAttribute('data-reveal');
+    st.open = st.open || {};
+    st.open[ri] = !st.open[ri];
+    render(); return;
+  }
+  if (t.getAttribute('data-mode') && exam.type==='essay'){
+    st.mode = t.getAttribute('data-mode');
+    render(); return;
   }
   if (t.getAttribute('data-grade') && exam.type==='essay'){
     var gi = +t.getAttribute('data-grade');
