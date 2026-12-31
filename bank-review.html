@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راجع البنك — محاسبة التكاليف</title>
+<meta name="description" content="مراجعة بنك أسئلة محاسبة التكاليف بالفيديو: ٤٥ سؤال صح وخطأ، كل سؤال معروض وبعده إجابته وليه، بترتيب البنك.">
+<style>
+:root{--ink:#1b1a17;--ink2:#5c5a54;--hair:#e2ded6;--page:#f3f1ec;--bg2:#f7f6f2;--red:#b3261e;--green:#2f7d4f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 1px 2px rgba(20,18,14,.06),0 12px 32px rgba(20,18,14,.05)}
+h1{font-size:30px;line-height:1.35;margin:0 0 8px;font-weight:600}
+.fact{color:var(--ink2);font-size:15px;margin:0 0 14px}
+.intro{color:var(--ink2);font-size:16px;line-height:1.8;margin:0 0 22px}
+.sheet-head{padding:16px 0 14px;border-bottom:2px solid var(--ink)}
+.sheet-head h2{font-size:21px;margin:0 0 6px;font-weight:600}
+.sheet-head p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+ol.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair);align-items:start}
+.num{width:30px;height:30px;border:1px solid var(--hair);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink2)}
+.q{margin:0 0 8px;font-size:16px;line-height:1.7;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.opts b{color:var(--ink);font-weight:600}
+.opts .ans{color:var(--ink)}
+.opts .ans b{text-decoration:underline;text-underline-offset:3px}
+.bubbles{display:flex;gap:8px;padding-top:2px}
+.bub{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink2);background:#fff;color:var(--ink2);font:inherit;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bub.wide{width:auto;min-width:56px;border-radius:999px;padding:0 10px}
+.bub:hover{border-color:var(--ink);color:var(--ink)}
+.bub:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bub.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bub.right{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--green)}
+.bub.wrong{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--red)}
+.bub.wrong.on{background:var(--red);border-color:var(--red)}
+.row.bad .num{border-color:var(--red);color:var(--red)}
+.fix{margin:10px 0 0;font-size:14px;background:var(--bg2);border-radius:6px;padding:8px 10px}
+.ok{margin:8px 0 0;font-size:14px;color:var(--green);font-weight:600}
+.essay{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.essay .q{margin:0 0 10px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:15px;line-height:1.7;padding:10px 12px;border:1px solid var(--hair);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+textarea:disabled{background:var(--bg2);color:var(--ink)}
+.essay-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.mark{display:flex;align-items:baseline;gap:6px;background:var(--bg2);border:1px solid var(--hair);border-radius:10px;padding:10px 14px;margin-top:12px}
+.mark b{font-size:24px;line-height:1}
+.mark span{font-size:13px;color:var(--ink2)}
+.fb{margin:10px 0 0;font-size:14px;line-height:1.8}
+.fb .hit{color:var(--green)}
+.fb .miss{color:var(--red)}
+.fb p{margin:4px 0}
+details.model{margin-top:10px;font-size:14px;color:var(--ink2)}
+details.model summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.model p{margin:8px 0 0;line-height:1.9;color:var(--ink)}
+.essay-total{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--bg2);font-size:15px}
+.essay-total b{font-size:22px}
+.submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0 4px}
+.btn{font:inherit;font-size:15px;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;border-color:var(--hair);color:var(--ink2);padding:9px 16px;font-size:14px}
+.progress{font-size:14px;color:var(--ink2)}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 4px;padding:16px;border:1px solid var(--hair);border-radius:10px;background:var(--bg2)}
+.score b{font-size:34px;line-height:1}
+.score .of{font-size:14px;color:var(--ink2)}
+.score .txt{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}
+.score .txt strong{font-size:16px}
+.score .txt span{font-size:14px;color:var(--ink2)}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair);text-align:center}
+.credit{font-size:13px;letter-spacing:.06em;color:var(--ink2);white-space:nowrap;display:inline-block}
+.part-h{font-size:17px;font-weight:600;margin:26px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.section-note{margin:0 0 4px;font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.rev{margin:10px 0 0}
+ul.ans-lines{margin:12px 0 0;padding:0 20px 0 0;font-size:15.5px;line-height:1.95}
+ul.ans-lines li{margin:0 0 7px}
+.model-box{margin:12px 0 0;padding:14px 16px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--bg2)}
+.model-box[hidden]{display:none}
+.model-h{font-size:13.5px;font-weight:600;color:var(--ink2);margin:0 0 8px}
+.model-h.mt{margin-top:16px}
+ol.steps{margin:0;padding:0 22px 0 0;font-size:15px;line-height:1.9;list-style-type:arabic-indic}
+ol.steps li{margin:0 0 9px;padding-right:2px}
+ol.steps li::marker{color:var(--ink2);font-weight:600}
+p.final{margin:0;font-size:15px;line-height:1.95;background:#fff;border:1px solid var(--hair);border-radius:8px;padding:12px 14px}
+.essay .video-card{margin:12px 0 14px}
+.modebar{padding:14px 0 0}
+.case{background:var(--bg2);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.85;margin:10px 0 6px}
+.video-card{margin:16px 0 6px;padding:12px;border:1px solid var(--hair);border-radius:14px;background:var(--bg2);max-width:430px}
+.video-card video{width:100%;height:auto;display:block;border-radius:10px;background:#000}
+.video-card p{margin:10px 2px 2px;font-size:14px;color:var(--ink2);line-height:1.6}
+.back{margin:0 0 16px;font-size:14px}
+.back a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px}
+@media(max-width:720px){
+.wrap{padding:14px 10px 40px}.card{padding:18px 14px;border-radius:16px}
+h1{font-size:24px}
+.row{grid-template-columns:30px 1fr;gap:10px 12px}
+.bubbles{grid-column:2;padding-top:6px}.bub{width:36px;height:36px;font-size:15px}
+.opts{grid-template-columns:1fr}.q{font-size:15px}
+.score b{font-size:28px}
+.video-card{max-width:none;padding:10px}
+}
+
+.vid{margin:18px 0 6px;border:1px solid var(--hair);border-radius:14px;background:var(--bg2);padding:12px}
+.vid video{width:100%;height:auto;display:block;border-radius:10px;background:#000}
+.vid p{margin:10px 2px 2px;font-size:14px;color:var(--ink2);line-height:1.7}
+.soon{margin:14px 0 0;font-size:14px;color:var(--ink2);background:var(--bg2);border:1px solid var(--hair);border-radius:8px;padding:10px 12px}
+.back{margin:18px 0 0;font-size:14px}
+.back a{color:var(--ink2)}
+@media(max-width:720px){.vid{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card">
+<h1>راجع البنك</h1>
+<p class="fact">محاسبة التكاليف — المعهد العالي للإدارة</p>
+<p class="intro">بنك الأسئلة كامل بالفيديو. الجزء الأول ده صح وغلط: ٤٥ عبارة بترتيب البنك، كل عبارة بتظهر كاملة على الشاشة، وبعدها الإجابة وليه في سطر واحد.</p>
+<div class="vid">
+<video controls playsinline preload="metadata" poster="cost-bank-tf-poster.jpg">
+<source src="cost-bank-tf.mp4" type="video/mp4">
+المتصفح بتاعك مش بيدعم الفيديو.
+</video>
+<p>صح وغلط — ٤٥ سؤال، ٦ دقايق</p>
+</div>
+<p class="soon">الجزء التاني — بنك الاختيار من متعدد (١٢ حالة، ٥٥ سؤال) — جاي بكرة.</p>
+<p class="back"><a href="index.html">رجوع لكل المواد</a> · <a href="cost-expected.html">الاختبار المتوقع</a></p>
+<div class="foot"><span class="credit">M̸A̸H̸M̸O̸U̸D̸ ̸A̸B̸U̸ ̸A̸L̸-̸3̸Z̸Z̸</span></div>
+</main></div>
+</body>
+</html>

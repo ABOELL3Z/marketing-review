@@ -134,7 +134,7 @@ function drawTabs(){
   document.getElementById('subs').innerHTML = sb;
   var sub = null; DATA.forEach(function(s){ if (s.id===curSub) sub=s; });
   var eb = '';
-  if (sub.id === 'cost') eb += '<a class="tab" href="cost-expected.html">الاختبار المتوقع</a>';
+  if (sub.id === 'cost') eb += '<a class="tab" href="cost-expected.html">الاختبار المتوقع</a><a class="tab" href="bank-review.html">راجع البنك</a>';
   sub.exams.forEach(function(e){ eb += '<button class="tab" data-tab="'+e.id+'" aria-current="'+(e.id===current?'page':'false')+'">'+e.title+'</button>'; });
   document.getElementById('exams').innerHTML = eb;
 }
