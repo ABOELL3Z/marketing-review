@@ -108,7 +108,7 @@ ul.ans-lines li{margin:0 0 7px}
 <div class="wrap"><main class="card">
 <h1>مراجعة المواد</h1>
 <p class="fact">خمس مواد، وكل مادة امتحاناتها مرقّمة من بنك الأسئلة</p>
-<p class="intro">اختار المادة من فوق، وبعدين الامتحان. علّم الدائرة وهيظهرلك على طول صح ولا غلط، والإجابة بتقفل على أول اختيار. الأسئلة المقالية فيها زرار «أعرض الإجابة» تشوف النقط الأساسية، ولو عايز تكتب إجابتك وتتصحّح بدّل لوضع التدريب.</p>
+<p class="intro" id="intro">اختار المادة من فوق، وبعدين الامتحان. علّم الدائرة وهيظهرلك على طول صح ولا غلط، والإجابة بتقفل على أول اختيار.</p>
 <p class="quick"><a class="tab" href="review.html">صفحة المراجعة — الاقتصاد الجزئي</a></p>
 <div class="subs" id="subs"></div>
 <div class="exams" id="exams"></div>
@@ -151,9 +151,17 @@ function drawTabs(){
   document.getElementById('exams').innerHTML = eb;
 }
 
+var INTRO_MCQ = 'اختار المادة من فوق، وبعدين الامتحان. علّم الدائرة وهيظهرلك على طول صح ولا غلط، والإجابة بتقفل على أول اختيار.';
+var INTRO_ESSAY = 'الامتحان ده مقالي، مش اختيار من متعدد. تحت كل سؤال زرار «أعرض الإجابة» تشوف بيه الإجابة النموذجية بنقطها. ولو عايز تكتب إجابتك وتتصحّح، اضغط «عايز تكتب إجابتك وتتصحّح؟» فوق وتدخل وضع التدريب.';
+function setIntro(exam){
+  var el = document.getElementById('intro');
+  if (el) el.textContent = (exam && exam.type === 'essay') ? INTRO_ESSAY : INTRO_MCQ;
+}
+
 function render(){
   var f = findExam(current); if (!f) { f = {sub:DATA[0], exam:DATA[0].exams[0]}; current = f.exam.id; }
   var exam = f.exam, st = state[exam.id];
+  setIntro(exam);
   drawTabs();
   if (exam.type === 'essay'){ renderEssay(exam, st); if(!visitSent){visitSent=true; hit('visits');} return; }
   var items = flat(exam);
